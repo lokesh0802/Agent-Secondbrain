@@ -1,0 +1,112 @@
+{
+  "description": "TechNova Second Brain AI — user directory (fictional). Permissions: ask = junior/intern, correct+approve = SME senior, admin = platform owner.",
+  "users": [
+    {
+      "id": "u-001", "name": "Aditya Rana", "initials": "AR", "role": "Junior Backend Developer",
+      "team": "Commerce", "experience_years": 0.7, "city": "Noida",
+      "email": "aditya@technova.dev", "permissions": ["ask"],
+      "joined": "2026-04-14", "buddy": "u-013",
+      "bio": "BCS grad via campus placement. Works on nova-catalog. Asks the most questions on the team (which is a good thing)."
+    },
+    {
+      "id": "u-002", "name": "Sneha Gupta", "initials": "SG", "role": "Frontend Developer",
+      "team": "Commerce", "experience_years": 0.5, "city": "Delhi",
+      "email": "sneha@technova.dev", "permissions": ["ask"],
+      "joined": "2026-06-02", "buddy": "u-013",
+      "bio": "Self-taught React dev, ex-freelancer. Owns the retailer dashboard revamp UI."
+    },
+    {
+      "id": "u-003", "name": "Rohit Yadav", "initials": "RY", "role": "Engineering Intern",
+      "team": "Platform", "experience_years": 0.1, "city": "Muzaffarnagar",
+      "email": "rohit@technova.dev", "permissions": ["ask"],
+      "joined": "2026-10-01", "buddy": "u-012",
+      "bio": "Final-year BTech intern (6-month). First job in tech. Everything is new: git, deploys, standups."
+    },
+    {
+      "id": "u-004", "name": "Priya Singh", "initials": "PS", "role": "Junior Full-Stack Developer",
+      "team": "Payments", "experience_years": 1.2, "city": "Bengaluru",
+      "email": "priya@technova.dev", "permissions": ["ask"],
+      "joined": "2025-11-17", "buddy": "u-014",
+      "bio": "Moved from a service company to product. Learning money-path discipline."
+    },
+    {
+      "id": "u-005", "name": "Faizan Khan", "initials": "FK", "role": "Junior DevOps Engineer",
+      "team": "SRE / DevOps", "experience_years": 0.4, "city": "Lucknow (remote)",
+      "email": "faizan@technova.dev", "permissions": ["ask"],
+      "joined": "2026-08-04", "buddy": "u-011",
+      "bio": "CKA certified, first real production Kubernetes exposure at TechNova."
+    },
+    {
+      "id": "u-006", "name": "Vikram Malhotra", "initials": "VM", "role": "Principal Engineer — Backend",
+      "team": "Commerce", "experience_years": 11, "city": "Noida",
+      "email": "vikram@technova.dev", "permissions": ["ask", "correct", "approve"],
+      "sme_domains": ["databases", "architecture", "api-design", "git", "code-review"],
+      "joined": "2019-02-11",
+      "bio": "Joined as employee #9. Has seen every production incident since 2019. The most-cited SME in the knowledge base."
+    },
+    {
+      "id": "u-007", "name": "Neha Agarwal", "initials": "NA", "role": "Tech Lead — Payments",
+      "team": "Payments", "experience_years": 8, "city": "Bengaluru",
+      "email": "neha@technova.dev", "permissions": ["ask", "correct", "approve"],
+      "sme_domains": ["payments", "money-paths", "sagas", "upi"],
+      "joined": "2020-07-06",
+      "bio": "Built nova-payments from a Django side-service to the current ledger system. Ex-fintech (PG side)."
+    },
+    {
+      "id": "u-008", "name": "Sameer Joshi", "initials": "SJ", "role": "SRE Lead",
+      "team": "SRE / DevOps", "experience_years": 9, "city": "Pune (remote)",
+      "email": "sameer@technova.dev", "permissions": ["ask", "correct", "approve"],
+      "sme_domains": ["deployment", "incidents", "performance", "kubernetes", "observability"],
+      "joined": "2019-09-23",
+      "bio": "Owns the no-Friday-deploy rule (wrote it after the 2021 Diwali sale outage). On-call whisperer."
+    },
+    {
+      "id": "u-009", "name": "Divya Nair", "initials": "DN", "role": "Security Lead",
+      "team": "Security", "experience_years": 7, "city": "Kochi (remote)",
+      "email": "divya@technova.dev", "permissions": ["ask", "correct", "approve"],
+      "sme_domains": ["security", "auth", "secrets", "pii", "compliance"],
+      "joined": "2021-03-15",
+      "bio": "OSCP. Ran our first SOC-2 audit. Reviews every auth/payments PR."
+    },
+    {
+      "id": "u-010", "name": "Manish Tyagi", "initials": "MT", "role": "QA Lead",
+      "team": "QA", "experience_years": 6, "city": "Noida",
+      "email": "manish@technova.dev", "permissions": ["ask", "correct", "approve"],
+      "sme_domains": ["testing", "release-certification", "e2e", "flaky-policy"],
+      "joined": "2022-01-10",
+      "bio": "Turned a 900-test flaky suite into a trusted 5-day quarantine policy."
+    },
+    {
+      "id": "u-011", "name": "Ritika Bose", "initials": "RB", "role": "Engineering Manager — Mobile",
+      "team": "Mobile", "experience_years": 8, "city": "Kolkata (remote)",
+      "email": "ritika@technova.dev", "permissions": ["ask", "correct", "approve"],
+      "sme_domains": ["onboarding", "mobile", "team-process"],
+      "joined": "2021-08-02",
+      "bio": "Runs the buddy program and the Day-14 onboarding review."
+    },
+    {
+      "id": "u-012", "name": "Kunal Verma", "initials": "KV", "role": "AI Platform Lead (Project Builder)",
+      "team": "Platform / Data & AI", "experience_years": 10, "city": "Noida",
+      "email": "kunal@technova.dev", "permissions": ["ask", "correct", "approve", "admin"],
+      "sme_domains": ["second-brain-ai", "identity-service", "search"],
+      "joined": "2020-01-06",
+      "bio": "Builds and operates the Second Brain AI. Admin of the knowledge repo: merges correction PRs, watches the metrics dashboard, triages knowledge gaps weekly."
+    },
+    {
+      "id": "u-013", "name": "Arjun Mehta", "initials": "AM", "role": "Senior Software Engineer",
+      "team": "Commerce", "experience_years": 5, "city": "Noida",
+      "email": "arjun@technova.dev", "permissions": ["ask", "correct"],
+      "sme_domains": ["catalog", "inventory", "caching"],
+      "joined": "2022-06-20",
+      "bio": "Buddy to Aditya & Sneha. Can correct knowledge but escalates approvals to Vikram."
+    },
+    {
+      "id": "u-014", "name": "Kavita Iyer", "initials": "KI", "role": "Senior Software Engineer",
+      "team": "Payments", "experience_years": 6, "city": "Bengaluru",
+      "email": "kavita@technova.dev", "permissions": ["ask", "correct"],
+      "sme_domains": ["refunds", "settlement", "idempotency"],
+      "joined": "2021-11-08",
+      "bio": "Buddy to Priya. Wrote the outbox-pattern implementation everyone copies."
+    }
+  ]
+}

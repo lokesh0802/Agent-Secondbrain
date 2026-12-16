@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"name": "seondbrain-agent",
+			"path": "../.."
+		},
+		{
+			"name": "TechNova_Complete_Data_Pack",
+			"path": "../../../../../Downloads/TechNova_Complete_Data_Pack"
+		}
+	],
+	"settings": {}
+}

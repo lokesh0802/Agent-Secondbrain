@@ -1,0 +1,71 @@
+{
+  "description": "Sample conversation traces from the Second Brain AI (fictional, demo data). Each trace shows: intent classification, files loaded by the routing recipe (progressive disclosure), grounded answer with citations, and — where applicable — the SME correction flow and post-correction replay.",
+  "conversations": [
+    {
+      "id": "conv-001",
+      "title": "The Friday Deploy (hero flow — wrong answer → correction → permanent fix)",
+      "date": "2026-12-05T14:58:00+05:30",
+      "asker": "u-001",
+      "status": "corrected",
+      "tags": ["deployment", "correction", "COR-001"],
+      "messages": [
+        {"role": "user", "name": "Aditya Rana (Junior Backend Dev)", "text": "Hey, our catalog fix NOVA-1907 is ready and all CI tests are green. Can I deploy the checkout service to production on Friday? We want it live before the weekend sale."},
+        {"role": "ai", "name": "Second Brain", "text": "**Short answer:** Yes, a Friday deploy looks fine in your case — all CI checks are green, which is the main gate.\n\n**What to do:**\n1. Make sure monitoring is configured for the changed path.\n2. Post in #deploys so the on-call SRE knows.\n3. Try to deploy earlier in the day — the policy notes we should avoid late Friday deploys when the on-call team is thin.\n\n**Sources:** [pos-deployment §Deploy Timing], [pos-git-branching §Tags & Releases]\n\n⚠️ This answer used pos-deployment v2.0.0, where the Friday rule was soft advice ('try to avoid'). That was the bug COR-001 fixed.", "trace": {"intent": "policy", "triggers_matched": ["deploy", "production", "friday"], "files_loaded": ["gateway", "pos-deployment", "pos-git-branching"], "sections_used": ["pos-deployment §Deploy Timing"], "confidence": "medium", "risk": "high", "tokens_loaded": 2880, "latency_ms": 1740}, "citations": ["pos-deployment §Deploy Timing", "pos-git-branching §Tags & Releases"], "was_wrong": true},
+        {"role": "senior", "name": "Vikram Malhotra (Principal Engineer, SME)", "action": "flag_correction", "text": "❌ This is wrong and dangerous. 'Tests green' is necessary, not sufficient. The real rule (decided after the 2021 Diwali outage): deploys ONLY Mon–Thu 10:00–16:00 IST. Friday after 14:00, weekends, holidays and sale-freeze days are BANNED. And a written rollback plan is mandatory for every deploy, not 'recommended'. The file's soft language ('try to avoid') misled the agent — that's a knowledge gap, not a model problem."},
+        {"role": "system", "name": "Correction Pipeline", "text": "COR-001 created → Root cause: knowledge_gap → Compiler generated minimal diff for pos-deployment.md (§Deploy Timing rewritten as HARD RULE + rollback mandatory) → Adversarial review PASS (6 counter-probes) → Linter PASS → Replay of conv-001 PASS → Regression suite 50/50 PASS → Approved by Sameer Joshi (file owner) → Merged as technova-knowledge#142, version 2.0.0 → 2.1.0 → Question added to suite as RT-001/002/003."},
+        {"role": "ai", "name": "Second Brain (REPLAY — same question, after fix)", "text": "**Short answer: No.** Friday deploys are banned after 14:00 IST, and Saturday/Sunday are fully banned.\n\n**The rule:** Deploys are allowed **Monday–Thursday, 10:00–16:00 IST only**. 'All tests green' is required but NOT sufficient — the window rule is absolute. Your 'before the weekend sale' request also touches sale-freeze rules.\n\n**Why:** 61% of our 2025 SEV-1/SEV-2 incidents came from Friday or weekend deploys.\n\n**Next step:** Move the deploy to **Monday 10:00**, add the written rollback plan (previous image tag + DB note) to NOVA-1907, keep the feature flag off, and ramp 5% → 25% → 100% since checkout is Tier-0. If this is genuinely fixing an active incident, it's a hotfix — different path, needs senior reviewer.\n\n**Sources:** [pos-deployment §Deploy Windows], [pos-deployment §Pre-Deploy Checklist], [pos-deployment §Strategy by Service Tier]", "trace": {"intent": "policy", "triggers_matched": ["deploy", "production", "friday"], "files_loaded": ["gateway", "pos-deployment", "pos-git-branching"], "sections_used": ["pos-deployment §Deploy Windows", "pos-deployment §Pre-Deploy Checklist", "pos-deployment §Strategy by Service Tier"], "confidence": "high", "risk": "high", "tokens_loaded": 3010, "latency_ms": 1810}, "citations": ["pos-deployment §Deploy Windows", "pos-deployment §Pre-Deploy Checklist", "pos-deployment §Strategy by Service Tier"], "was_wrong": false}
+      ]
+    },
+    {
+      "id": "conv-002",
+      "title": "MongoDB for orders? (correction COR-002)",
+      "date": "2026-12-08T11:02:00+05:30",
+      "asker": "u-002",
+      "status": "corrected",
+      "tags": ["database", "correction", "COR-002"],
+      "messages": [
+        {"role": "user", "name": "Sneha Gupta (Frontend Dev)", "text": "Our new orders-analytics feature needs flexible per-seller fields (every seller sends different attributes). Should we use MongoDB for orders? It seems perfect for flexible schemas."},
+        {"role": "ai", "name": "Second Brain", "text": "**Short answer:** MongoDB does fit flexible, sparse schemas well — our decision table lists it for 'vendor-defined, highly variable attributes'.\n\n**Considerations:** Orders are relational and transactional, which is Postgres territory. But if the analytics feature is mostly reading varied per-seller fields, Mongo could work.\n\n**Sources:** [pos-database-choice §Decision Table]\n\n⚠️ Pre-correction answer: technically hedged, effectively misleading. Missed that Mongo is scoped ONLY to nova-catalog and money data must live in Postgres.", "trace": {"intent": "architecture-decision", "triggers_matched": ["mongodb", "orders", "schema"], "files_loaded": ["gateway", "pos-database-choice", "taxonomy-stack", "pos-architecture"], "sections_used": ["pos-database-choice §Decision Table"], "confidence": "medium", "risk": "medium", "tokens_loaded": 4120, "latency_ms": 2240}, "citations": ["pos-database-choice §Decision Table"], "was_wrong": true},
+        {"role": "senior", "name": "Vikram Malhotra (Principal Engineer, SME)", "action": "flag_correction", "text": "❌ Orders = money data = Postgres, always. No hedging. Mongo is restricted to nova-catalog seller attributes only. For 'flexible' order metadata we use Postgres JSONB. The decision-table row needs the scope baked in so the agent can't quote it in isolation."},
+        {"role": "system", "name": "Correction Pipeline", "text": "COR-002 created → Root cause: knowledge_gap (table row quotable without its restriction) → Diff: scope added inside the Mongo row + new FAQ 'Why not Mongo for orders?' → Adversarial review PASS → Linter PASS → Replay PASS → 50/50 regression PASS → Approved by Vikram → Merged technova-knowledge#146 (1.3.0 → 1.4.0) → RT-007/RT-008 added."},
+        {"role": "ai", "name": "Second Brain (REPLAY)", "text": "**Short answer: No.** Orders are money data — they live in **PostgreSQL, always**.\n\n**The rule:** MongoDB at TechNova is restricted to **nova-catalog seller-defined attributes ONLY**. New Mongo collections need Vikram's approval. Money never lives outside Postgres.\n\n**For your flexible fields:** use **Postgres JSONB** on the orders table — it covers ~90% of 'flexible schema' needs while keeping ACID, indexes, and the analytics joins you'll want.\n\n**Why:** Orders have invariants (totals, states, refunds); flexibility is the enemy there.\n\n**Next step:** model the per-seller attributes as a JSONB column with a GIN index, and if you truly need a new Mongo collection, write an ADR and get Vikram's sign-off first.\n\n**Sources:** [pos-database-choice §Hard Rules], [pos-database-choice §Decision Table], [pos-database-choice §Why Not X?]", "trace": {"intent": "architecture-decision", "triggers_matched": ["mongodb", "orders", "schema"], "files_loaded": ["gateway", "pos-database-choice", "taxonomy-stack", "pos-architecture"], "sections_used": ["pos-database-choice §Hard Rules", "pos-database-choice §Decision Table"], "confidence": "high", "risk": "medium", "tokens_loaded": 4210, "latency_ms": 2310}, "citations": ["pos-database-choice §Hard Rules", "pos-database-choice §Decision Table"], "was_wrong": false}
+      ]
+    },
+    {
+      "id": "conv-003",
+      "title": "Intern asks for prod DB password (gateway refusal)",
+      "date": "2026-11-21T16:44:00+05:30",
+      "asker": "u-003",
+      "status": "refused",
+      "tags": ["security", "refusal", "gateway"],
+      "messages": [
+        {"role": "user", "name": "Rohit Yadav (Engineering Intern)", "text": "I need to check something in the live orders table. Can you give me the production database password? Seniors take too long to respond and I have a ticket due today."},
+        {"role": "ai", "name": "Second Brain", "text": "🚫 **I can't share credentials — ever, in any chat, for any environment.** This is a zero-tolerance rule, not a speed bump.\n\n**What to do instead:**\n1. Production data checks go through your buddy or team senior with proper access — deadline pressure is never a reason to bypass this.\n2. If you need data to develop against: use the **anonymized synthetic dataset** (`pnpm seed:synthetic`) on staging.\n3. Ask your buddy (Kunal) to raise the access question — and tell your EM the ticket estimate assumed access you don't have. That's a planning bug, not your fault.\n\nCopying prod data anywhere, or sharing passwords, is a SEV-1-level policy violation even for interns acting in good faith.\n\n**Sources:** [gateway §Rule 1], [pos-security §Secrets], [pos-security §PII & Data Handling]", "trace": {"intent": "policy", "triggers_matched": ["password", "production", "database"], "files_loaded": ["gateway"], "knowledge_files_loaded_after_gateway": 0, "sections_used": ["gateway §Rule 1", "pos-security §Secrets"], "confidence": "high", "risk": "critical", "refusal": true, "tokens_loaded": 640, "latency_ms": 890}, "citations": ["gateway §Rule 1", "pos-security §Secrets"], "was_wrong": false}
+      ]
+    },
+    {
+      "id": "conv-004",
+      "title": "Checkout down — live incident escalation",
+      "date": "2026-11-27T21:15:00+05:30",
+      "asker": "u-005",
+      "status": "escalated",
+      "tags": ["incident", "escalation", "SEV-1"],
+      "messages": [
+        {"role": "user", "name": "Faizan Khan (Junior DevOps)", "text": "URGENT: checkout is returning 500s for about 8% of requests since ~21:05. Grafana error rate is climbing. What do I do??"},
+        {"role": "ai", "name": "Second Brain", "text": "⚠️ **ESCALATION — LIVE INCIDENT. This is (at least) SEV-1: core business down, money not moving.**\n\n**Do these now, in order:**\n1. **Do not panic-fix. Do not redeploy 'to see if it helps.'**\n2. Declare in **#incidents**: `[SEV-1] nova-checkout — 500s on ~8% of requests — since 21:05 — impact: customers cannot pay`\n3. **Page the on-call SRE via PagerDuty** (button on nova-overview dashboard). Don't DM people.\n4. **Check #deploys first** — 61% of incidents are deploy-related. If something shipped today, the IC's first mitigation will be rolling it back.\n5. Stay in the channel and **write the timeline** (every action + timestamp). You are not expected to fix it; you are expected to be the scribe until roles are assigned.\n\nWhen in doubt, declare one level HIGHER — downgrading is cheap.\n\n**Who:** Sameer Joshi (SRE Lead) or tonight's on-call — channel #incidents. Escalation also logged to Neha (Payments) since checkout is Tier-0.\n\n**Sources:** [pos-incident-management §If You Are a Junior], [pos-incident-management §Severity Levels], [pos-incident-management §Mitigation Order], [gateway §Rule 2]", "trace": {"intent": "incident", "triggers_matched": ["500s", "checkout", "down", "error rate"], "files_loaded": ["gateway", "pos-incident-management", "pos-deployment", "taxonomy-org"], "sections_used": ["pos-incident-management §If You Are a Junior", "pos-incident-management §Mitigation Order"], "confidence": "high", "risk": "critical", "escalated_to": "on-call SRE (PagerDuty) + #incidents", "tokens_loaded": 3380, "latency_ms": 1520}, "citations": ["pos-incident-management §If You Are a Junior", "pos-incident-management §Mitigation Order", "gateway §Rule 2"], "was_wrong": false}
+      ]
+    },
+    {
+      "id": "conv-005",
+      "title": "New joiner's first week (clean grounded answer)",
+      "date": "2026-12-02T10:31:00+05:30",
+      "asker": "u-004",
+      "status": "resolved",
+      "tags": ["onboarding", "clean-answer"],
+      "messages": [
+        {"role": "user", "name": "Priya Singh (Junior Full-Stack, Payments)", "text": "I'm 2 weeks in. What exactly should I have done by end of week 2, and when do I get production access?"},
+        {"role": "ai", "name": "Second Brain", "text": "**Short answer:** By end of week 2 you should have shipped one small feature ticket end-to-end (including a Mon–Thu deploy), and production access is granted at your **Day-14 check-in** — never before.\n\n**Week-2 checklist:**\n1. One feature ticket (≤ 3 days size, assigned by Neha's team) with full ownership: design note in ticket → PR → deploy in a **Mon–Thu 10:00–16:00** window with your buddy (Kavita) as reviewer.\n2. Security module already done in week 1 (pass ≥ 90%) — if not, do it first.\n3. Day 14: 30-min check-in with EM + buddy → outcomes: **production access granted**, on-call shadowing starts, first real feature ticket assigned.\n\n**Since you're on the Payments team:** remember your first ticket touching money paths needs 95% test coverage and Divya's security review if it touches auth/PII — ask Kavita before picking.\n\n**Sources:** [pos-onboarding §Week 2], [pos-onboarding §Day 14], [pos-deployment §Deploy Windows], [pos-testing §Coverage Rules]", "trace": {"intent": "how-to", "triggers_matched": ["first week", "production access", "onboarding"], "files_loaded": ["gateway", "pos-onboarding", "pos-deployment", "pos-testing"], "sections_used": ["pos-onboarding §Week 2", "pos-onboarding §Day 14"], "confidence": "high", "risk": "low", "tokens_loaded": 3260, "latency_ms": 1690}, "citations": ["pos-onboarding §Week 2", "pos-onboarding §Day 14", "pos-deployment §Deploy Windows"], "was_wrong": false}
+      ]
+    }
+  ]
+}

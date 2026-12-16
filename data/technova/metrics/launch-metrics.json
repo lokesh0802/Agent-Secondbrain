@@ -1,0 +1,48 @@
+{
+  "description": "Sample dashboard metrics for the demo (first 5 weeks after launch, 2026-11-03 → 2026-12-07).",
+  "aggregates": {
+    "questions_answered": 1284,
+    "unique_askers": 41,
+    "answer_accuracy_before_corrections": 0.71,
+    "answer_accuracy_current": 0.94,
+    "corrections_submitted": 17,
+    "corrections_merged": 12,
+    "corrections_rejected_by_adversarial_review": 2,
+    "regression_suite_size": 50,
+    "regression_suite_pass_rate_latest": 1.0,
+    "avg_tokens_per_answer_before_routing": 14800,
+    "avg_tokens_per_answer_after_routing": 2950,
+    "token_reduction_pct": 80.1,
+    "avg_answer_latency_ms": 1850,
+    "knowledge_gaps_logged": 23,
+    "knowledge_gaps_closed": 15,
+    "median_senior_time_saved_per_week_hours": 3.5,
+    "escalations_to_humans": 31,
+    "refusals": 12
+  },
+  "weekly": [
+    {"week": "W1 (Nov 03–09)", "questions": 148, "accuracy": 0.71, "corrections_merged": 3, "tokens_avg": 3400, "gaps_logged": 8},
+    {"week": "W2 (Nov 10–16)", "questions": 231, "accuracy": 0.79, "corrections_merged": 3, "tokens_avg": 3150, "gaps_logged": 6},
+    {"week": "W3 (Nov 17–23)", "questions": 262, "accuracy": 0.85, "corrections_merged": 2, "tokens_avg": 3020, "gaps_logged": 4},
+    {"week": "W4 (Nov 24–30)", "questions": 297, "accuracy": 0.90, "corrections_merged": 2, "tokens_avg": 2980, "gaps_logged": 3},
+    {"week": "W5 (Dec 01–07)", "questions": 346, "accuracy": 0.94, "corrections_merged": 2, "tokens_avg": 2950, "gaps_logged": 2}
+  ],
+  "top_question_categories": [
+    {"category": "deployment", "count": 214},
+    {"category": "database", "count": 178},
+    {"category": "git & code review", "count": 163},
+    {"category": "testing", "count": 141},
+    {"category": "security", "count": 122},
+    {"category": "incidents", "count": 96},
+    {"category": "onboarding", "count": 88},
+    {"category": "architecture", "count": 74},
+    {"category": "other / gaps", "count": 208}
+  ],
+  "top_gap_topics_not_yet_in_knowledge": [
+    "mobile release process (Play Store phased rollout rules)",
+    "data retention & deletion (DPDP Act 2023 compliance steps)",
+    "partner API onboarding & sandbox keys",
+    "runbooks for nova-search reindex",
+    "working-hours & leave norms for on-call weeks (HR-owned, routed out)"
+  ]
+}

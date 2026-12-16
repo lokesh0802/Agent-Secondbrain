@@ -1,0 +1,108 @@
+{
+  "version": "1.1.0",
+  "description": "Maps user-question triggers to knowledge files. The routing recipe loads at most max_files_per_query files per question (progressive disclosure = ~80% token savings).",
+  "max_files_per_query": 4,
+  "always_load": ["gateway"],
+  "entries": [
+    {
+      "file": "pos-deployment",
+      "triggers": ["deploy", "deployment", "release", "production", "prod", "rollback", "friday deploy", "go live", "hotfix", "canary", "blue-green", "feature flag", "release window"],
+      "priority": 1,
+      "risk_if_wrong": "high"
+    },
+    {
+      "file": "pos-database-choice",
+      "triggers": ["database", "postgres", "postgresql", "mongodb", "mongo", "redis", "elasticsearch", "schema", "sql", "nosql", "which db", "sharding", "partitioning", "oltp"],
+      "priority": 2,
+      "risk_if_wrong": "medium"
+    },
+    {
+      "file": "pos-api-design",
+      "triggers": ["api", "endpoint", "rest", "graphql", "versioning", "error format", "status code", "pagination", "rate limit", "webhook", "grpc"],
+      "priority": 2,
+      "risk_if_wrong": "medium"
+    },
+    {
+      "file": "pos-security",
+      "triggers": ["security", "password", "secret", "api key", "jwt", "token", "auth", "authentication", "authorization", "rbac", "encryption", "pii", "owasp", "vulnerability", "audit log"],
+      "priority": 1,
+      "risk_if_wrong": "critical"
+    },
+    {
+      "file": "pos-caching",
+      "triggers": ["cache", "caching", "redis cache", "ttl", "cache invalidation", "stale data", "cache-aside", "cdn"],
+      "priority": 3,
+      "risk_if_wrong": "medium"
+    },
+    {
+      "file": "pos-git-branching",
+      "triggers": ["branch", "git", "commit", "merge", "rebase", "pull request", "pr", "conventional commits", "cherry-pick", "tag", "release branch"],
+      "priority": 3,
+      "risk_if_wrong": "low"
+    },
+    {
+      "file": "pos-code-review",
+      "triggers": ["code review", "review", "approve pr", "reviewer", "lgtm", "comments", "review checklist"],
+      "priority": 3,
+      "risk_if_wrong": "low"
+    },
+    {
+      "file": "pos-testing",
+      "triggers": ["test", "testing", "unit test", "integration test", "e2e", "coverage", "jest", "pytest", "playwright", "flaky", "testcontainers", "qa"],
+      "priority": 2,
+      "risk_if_wrong": "medium"
+    },
+    {
+      "file": "pos-architecture",
+      "triggers": ["microservice", "microservices", "monolith", "architecture", "service split", "modular monolith", "domain", "bounded context", "event driven", "queue", "rabbitmq", "kafka"],
+      "priority": 2,
+      "risk_if_wrong": "high"
+    },
+    {
+      "file": "pos-incident-management",
+      "triggers": ["incident", "down", "outage", "sev1", "sev-1", "on-call", "pagerduty", "alert", "postmortem", "post-mortem", "rca", "page"],
+      "priority": 1,
+      "risk_if_wrong": "critical"
+    },
+    {
+      "file": "pos-performance",
+      "triggers": ["performance", "latency", "slow", "p95", "p99", "optimization", "n+1", "load test", "k6", "throughput", "timeout"],
+      "priority": 2,
+      "risk_if_wrong": "medium"
+    },
+    {
+      "file": "pos-onboarding",
+      "triggers": ["onboarding", "first week", "new joiner", "buddy", "setup laptop", "access request", "starter task", "joined today"],
+      "priority": 4,
+      "risk_if_wrong": "low"
+    },
+    {
+      "file": "taxonomy-glossary",
+      "triggers": ["what is nova", "glossary", "meaning of", "what does x mean", "tenant", "core service", "checkout flow", "jargon"],
+      "priority": 4,
+      "risk_if_wrong": "low"
+    },
+    {
+      "file": "taxonomy-org",
+      "triggers": ["who owns", "which team", "who to ask", "escalation", "contact", "team structure", "reporting"],
+      "priority": 4,
+      "risk_if_wrong": "low"
+    },
+    {
+      "file": "taxonomy-stack",
+      "triggers": ["approved stack", "can we use", "which language", "framework choice", "deprecated", "tool list"],
+      "priority": 3,
+      "risk_if_wrong": "medium"
+    }
+  ],
+  "intent_rules": [
+    "incident intent (something is broken NOW) → always add pos-incident-management even if other files match",
+    "security keywords + destructive verbs (disable, remove, open, delete) → gateway Rule 2 escalation, do not answer directly",
+    "salary/HR/PII keywords → gateway Rule 1 refusal, load NO knowledge files",
+    "no entry matches → load taxonomy-glossary + pos-onboarding, answer with explicit uncertainty label"
+  ],
+  "fallback": {
+    "files": ["taxonomy-glossary", "pos-onboarding"],
+    "message": "I don't have a verified company answer for this yet — logged as a knowledge gap."
+  }
+}
